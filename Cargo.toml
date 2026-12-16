@@ -1,10 +1,10 @@
 [package]
 name = "logslim"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 authors = ["LogSlim Contributors"]
 description = "Optimizador ultrarrápido de archivos de log"
-repository = "https://github.com/YOUR_USERNAME/logslim"
+repository = "https://github.com/MPB0803/logslim"
 license = "MIT"
 keywords = ["log", "optimization", "cli", "debugging", "devtools"]
 categories = ["command-line-utilities", "development-tools"]
