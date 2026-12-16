@@ -1,0 +1,13 @@
+[package]
+name = "logslim"
+version = "0.1.0"
+edition = "2021"
+authors = ["LogSlim Contributors"]
+description = "Optimizador ultrarrápido de archivos de log"
+repository = "https://github.com/YOUR_USERNAME/logslim"
+license = "MIT"
+keywords = ["log", "optimization", "cli", "debugging", "devtools"]
+categories = ["command-line-utilities", "development-tools"]
+readme = "README.md"
+
+[dependencies]
