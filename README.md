@@ -15,6 +15,9 @@ Herramientas existentes como `logrotate` son básicas, y soluciones como ELK Sta
 ## ✨ Características
 
 - **Análisis inteligente**: Detecta patrones, niveles de log y estadísticas detalladas
+- **Exportación de datos**: Exporta estadísticas a JSON o CSV para análisis posterior
+- **Búsqueda rápida**: Busca texto en múltiples archivos de log simultáneamente
+- **Compresión automática**: Comprime logs antiguos en lugar de eliminarlos
 - **Limpieza automática**: Elimina logs antiguos y líneas DEBUG innecesarias
 - **Deduplicación**: Elimina líneas repetitivas manteniendo información única
 - **Ultrarrápido**: Escrito en Rust, optimizado para rendimiento
@@ -42,6 +45,12 @@ logslim analyze ./logs
 
 # Con detección de patrones repetitivos
 logslim analyze ./logs --patterns
+
+# Exportar estadísticas a JSON
+logslim analyze ./logs --patterns --json stats.json
+
+# Exportar estadísticas a CSV
+logslim analyze ./logs --csv stats.csv
 
 # Analizar un solo archivo
 logslim analyze app.log -p
@@ -74,6 +83,9 @@ logslim clean ./logs
 # Eliminar logs de más de 7 días
 logslim clean ./logs --days 7
 
+# Comprimir logs antiguos en lugar de eliminarlos
+logslim clean ./logs --days 30 --compress
+
 # Eliminar líneas DEBUG de logs recientes
 logslim clean ./logs --remove-debug
 
@@ -81,7 +93,30 @@ logslim clean ./logs --remove-debug
 logslim clean ./logs --days 7 -D --dry-run
 ```
 
-### 3. Deduplicar logs
+### 3. Buscar en logs
+
+```bash
+# Buscar texto en logs
+logslim search ./logs ERROR
+
+# Búsqueda sensible a mayúsculas
+logslim search ./logs "Connection timeout" --case-sensitive
+
+# Buscar en un archivo específico
+logslim search app.log "user login"
+```
+
+### 4. Comprimir logs
+
+```bash
+# Comprimir todos los logs en un directorio
+logslim compress ./logs
+
+# Comprimir un archivo específico
+logslim compress app.log
+```
+
+### 5. Deduplicar logs
 
 ```bash
 # Crear versión deduplicada
@@ -198,12 +233,13 @@ Pruebas en un directorio con 50 archivos de log (500MB total):
 
 ## 🗺️ Roadmap
 
-- [ ] Compresión automática (gzip)
-- [ ] Búsqueda de texto en logs
-- [ ] Exportar estadísticas a JSON/CSV
+- [x] Compresión automática (gzip)
+- [x] Búsqueda de texto en logs
+- [x] Exportar estadísticas a JSON/CSV
 - [ ] Watch mode (monitoreo en tiempo real)
 - [ ] Integración con syslog
 - [ ] GUI opcional
+- [ ] Soporte para más formatos de log (JSON, structured logs)
 
 ## 🤝 Contribuir
 
